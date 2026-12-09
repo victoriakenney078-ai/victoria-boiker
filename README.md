@@ -38,6 +38,8 @@ npx next dev -p 3001
 
 **Supabase Auth:** Site URL — ваш `*.pages.dev` или `localhost:3000`; Redirect URLs: `http://localhost:3000/**`, `https://*.pages.dev/**`, `https://*.workers.dev/**`. Скрипт: `scripts/update-supabase-auth-urls.ps1` при наличии `SUPABASE_ACCESS_TOKEN`.
 
+**Свой домен и SEO:** пошагово в [`docs/LAUNCH.md`](docs/LAUNCH.md) — Cloudflare Custom domains, `NEXT_PUBLIC_SITE_URL`, Search Console, `/sitemap.xml`, `/robots.txt`, PageSpeed, проверка OG (`scripts/check-seo.ps1`).
+
 ## Вход
 
 Кнопки Sign in стоят в шапке, в меню телефона и на первом экране. Они открывают вход и регистрацию поверх страницы. Коллекция при этом остаётся доступной.

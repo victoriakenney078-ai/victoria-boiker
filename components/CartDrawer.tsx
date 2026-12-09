@@ -3,9 +3,10 @@
 import { useAuth } from "@/components/AuthGate";
 import { useCart } from "@/components/CartContext";
 import { getArtwork } from "@/data/artworks";
+import { trackInitiateCheckout, trackLead } from "@/lib/meta";
 import { formatPrice } from "@/lib/money";
 import { supabase } from "@/lib/supabase";
-import { FormEvent, useEffect, useId, useState } from "react";
+import { FormEvent, useEffect, useId, useRef, useState } from "react";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -28,10 +29,24 @@ export function CartDrawer() {
     return work ? [{ line, work }] : [];
   });
   const total = items.reduce((sum, item) => sum + item.work.price * item.line.quantity, 0);
+  const checkoutTracked = useRef(false);
 
   useEffect(() => {
     if (email && !mail) setMail(email);
   }, [email, mail]);
+
+  useEffect(() => {
+    if (!open) {
+      checkoutTracked.current = false;
+      return;
+    }
+    if (checkoutTracked.current || items.length === 0) return;
+    checkoutTracked.current = true;
+    trackInitiateCheckout(
+      items.map((item) => item.work),
+      total,
+    );
+  }, [open, items, total]);
 
   useEffect(() => {
     if (!open) return;
@@ -86,6 +101,11 @@ export function CartDrawer() {
       setError("The order could not be saved. Try again.");
       return;
     }
+    trackLead(
+      items.map((item) => item.work),
+      "invoice",
+      total,
+    );
     clear();
     setNote("");
     setError("");
@@ -118,7 +138,7 @@ export function CartDrawer() {
         <div className="flex-1 overflow-y-auto px-6 py-6">
           {reference ? (
             <p className="font-sans text-sm font-light leading-6 text-ink">
-              Order {reference} is reserved. The gallery will confirm payment by private correspondence.
+              Order {reference} is with the gallery. An invoice in EUR follows by email. The work is reserved when the bank transfer arrives.
             </p>
           ) : null}
           {items.length === 0 && !reference ? (
@@ -168,6 +188,9 @@ export function CartDrawer() {
             <form onSubmit={placeOrder} noValidate className="mt-8 flex flex-col gap-6">
               <p className="font-sans text-[12px] uppercase tracking-[0.22em] text-parchment">
                 Total {formatPrice(total)}
+              </p>
+              <p className="font-sans text-sm font-light leading-6 text-ink">
+                Prices in EUR. Worldwide insured shipping is quoted for the destination. A bank transfer reserves the work.
               </p>
               <label className="block">
                 <span className="font-sans text-[11px] uppercase tracking-[0.22em] text-brass">Full Name</span>

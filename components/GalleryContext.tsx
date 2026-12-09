@@ -28,10 +28,20 @@ type GalleryContextValue = {
 
 const GalleryContext = createContext<GalleryContextValue | null>(null);
 
-export function GalleryProvider({ children }: { children: React.ReactNode }) {
+export function GalleryProvider({
+  children,
+  initialInterestId,
+}: {
+  children: React.ReactNode;
+  initialInterestId?: string;
+}) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [roomId, setRoomId] = useState<string | null>(null);
-  const [interestId, setInterestId] = useState(artworks[0]?.id ?? "");
+  const [interestId, setInterestId] = useState(
+    initialInterestId && artworks.some((work) => work.id === initialInterestId)
+      ? initialInterestId
+      : (artworks[0]?.id ?? ""),
+  );
   const [dossierNonce, setDossierNonce] = useState(0);
   const triggerRef = useRef<HTMLElement | null>(null);
   const restoreRef = useRef<RestoreTarget>("trigger");

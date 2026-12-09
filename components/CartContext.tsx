@@ -1,5 +1,7 @@
 "use client";
 
+import { getArtwork } from "@/data/artworks";
+import { trackAddToCart } from "@/lib/meta";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 const KEY = "victoria-boiker-cart";
@@ -63,6 +65,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       open,
       setOpen,
       add: (id) => {
+        const work = getArtwork(id);
+        if (work) trackAddToCart(work);
         setLines((current) => {
           const existing = current.find((line) => line.id === id);
           if (!existing) return [...current, { id, quantity: 1 }];

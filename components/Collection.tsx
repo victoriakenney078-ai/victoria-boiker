@@ -7,6 +7,7 @@ import { artworks, formatDimensions, type ArtworkCategory } from "@/data/artwork
 import { formatPrice } from "@/lib/money";
 import { salonEase, salonTransition } from "@/lib/motion";
 import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
 import { useState } from "react";
 
 type FilterId = "all" | ArtworkCategory;
@@ -45,6 +46,9 @@ export function Collection() {
             <h2 className="mt-4 max-w-xl font-display text-5xl font-light leading-none tracking-[-0.025em] text-parchment md:text-6xl">
               The vault, hung for a private room
             </h2>
+            <p className="mt-6 max-w-xl font-sans text-sm font-light leading-6 text-ink">
+              Prices in euro. Shipping is insured and worldwide. A bank transfer reserves the work.
+            </p>
           </div>
           <p className="font-sans text-[11px] uppercase tracking-[0.22em] text-ink">
             {String(visible.length).padStart(2, "0")} works
@@ -125,9 +129,12 @@ export function Collection() {
                 </div>
                 <div className="mt-6 flex flex-1 flex-col">
                   <h3 className="font-sans text-[12px] uppercase tracking-[0.22em]">{work.artist}</h3>
-                  <p className="mt-3 font-display text-4xl font-light italic leading-none tracking-[-0.025em]">
+                  <Link
+                    href={`/works/${work.id}`}
+                    className="mt-3 block font-display text-4xl font-light italic leading-none tracking-[-0.025em]"
+                  >
                     {work.title}
-                  </p>
+                  </Link>
                   <p className={`mt-4 font-sans text-sm font-light leading-6 ${light ? "text-navy/75" : "text-ink"}`}>
                     {work.year ? (
                       <>

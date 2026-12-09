@@ -4,6 +4,7 @@ import { ArtworkCanvasSlot } from "@/components/ArtworkCanvasSlot";
 import { useCart } from "@/components/CartContext";
 import { useGallery } from "@/components/GalleryContext";
 import { formatDimensions, getArtwork } from "@/data/artworks";
+import { trackViewContent } from "@/lib/meta";
 import { formatPrice } from "@/lib/money";
 import { salonTransition } from "@/lib/motion";
 import { motion, useReducedMotion } from "framer-motion";
@@ -19,6 +20,11 @@ export function InspectionModal() {
   const dialogRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const work = selectedId ? getArtwork(selectedId) : null;
+
+  useEffect(() => {
+    if (!work) return;
+    trackViewContent(work);
+  }, [work]);
 
   useEffect(() => {
     if (!work) return;

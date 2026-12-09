@@ -6,8 +6,10 @@ import { GalleryProvider } from "@/components/GalleryContext";
 import { Hero } from "@/components/Hero";
 import { InspectionModal } from "@/components/InspectionModal";
 import { Navbar } from "@/components/Navbar";
+import { OpenWorkFromQuery } from "@/components/OpenWorkFromQuery";
 import { Provenance } from "@/components/Provenance";
 import { RoomView } from "@/components/RoomView";
+import { Suspense } from "react";
 
 export default function Page() {
   return (
@@ -18,6 +20,9 @@ export default function Page() {
       >
         Skip to the collection
       </a>
+      <Suspense fallback={null}>
+        <OpenWorkFromQuery />
+      </Suspense>
       <Navbar />
       <main>
         <Hero />

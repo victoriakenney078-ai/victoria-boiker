@@ -2,6 +2,7 @@
 
 import { useGallery } from "@/components/GalleryContext";
 import { artworks, getArtwork } from "@/data/artworks";
+import { trackLead } from "@/lib/meta";
 import { supabase } from "@/lib/supabase";
 import { FormEvent, useEffect, useState } from "react";
 
@@ -71,6 +72,8 @@ export function Concierge() {
       setFormError("The note could not be sent. Try again.");
       return;
     }
+    const subject = getArtwork(interestId);
+    trackLead(subject ? [subject] : [], "viewing", subject?.price ?? 0);
     setConfirmed(true);
   }
 
