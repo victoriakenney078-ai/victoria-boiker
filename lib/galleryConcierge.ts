@@ -7,10 +7,10 @@ export type ChatTurn = {
 };
 
 const aliases: { id: string; keys: string[] }[] = [
-  { id: "golden-descent", keys: ["golden descent", "blue horse"] },
+  { id: "golden-descent", keys: ["golden descent", "golden desert", "blue horse"] },
   { id: "winged-horse", keys: ["winged horse", "winged"] },
-  { id: "green-eye", keys: ["green eye"] },
-  { id: "horse-and-ships", keys: ["horse and ships", "ships"] },
+  { id: "green-eye", keys: ["huan", "green eye"] },
+  { id: "horse-and-ships", keys: ["new world", "horse and ships", "ships"] },
   { id: "two-faces", keys: ["two faces"] },
   { id: "the-profile", keys: ["the profile", "oval"] },
   { id: "the-walk", keys: ["the walk", "green hat"] },
