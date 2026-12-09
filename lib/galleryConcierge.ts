@@ -14,6 +14,10 @@ const aliases: { id: string; keys: string[] }[] = [
   { id: "two-faces", keys: ["two faces"] },
   { id: "the-profile", keys: ["the profile", "oval"] },
   { id: "the-walk", keys: ["the walk", "green hat"] },
+  { id: "gold-wings", keys: ["gold wings", "gold wing"] },
+  { id: "blue-eye", keys: ["bernando", "blue eye", "blue iris"] },
+  { id: "solar-bull", keys: ["solar bull", "minotaur", "bull"] },
+  { id: "the-crane", keys: ["the crane", "crane"] },
 ];
 
 function worksIn(text: string): Artwork[] {
@@ -85,8 +89,8 @@ export function galleryReply(turns: ChatTurn[], memory: string): string {
   if (asksList && namedNow.length === 0) {
     const lines = artworks.map((work) => `${work.title} (${formatPrice(work.price)})`).join(", ");
     return ru
-      ? `${nameNote}${name}в галерее семь работ: ${lines}. Назовите одну, и следующие вопросы я отнесу к ней.`
-      : `${nameNote}${name}the gallery holds seven works: ${lines}. Name one, and I will treat the next questions as being about it.`;
+      ? `${nameNote}${name}в галерее ${artworks.length} работ: ${lines}. Назовите одну, и следующие вопросы я отнесу к ней.`
+      : `${nameNote}${name}the gallery holds ${artworks.length} works: ${lines}. Name one, and I will treat the next questions as being about it.`;
   }
 
   if (!subject && (asksPrice || asksBuy)) {

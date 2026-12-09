@@ -1,6 +1,6 @@
 # Victoria Boiker
 
-Личная галерея. Сайт показывает семь работ. Вход и заказы идут через Supabase. Корзина и чат остаются в браузере.
+Личная галерея. Сайт показывает одиннадцать работ. Вход и заказы идут через Supabase. Корзина и чат остаются в браузере.
 
 Стек: Next.js 14, React 18, TypeScript, Tailwind CSS, Framer Motion. Одна страница. Сервера и базы данных нет.
 
@@ -67,6 +67,10 @@ npx next dev -p 3001
 | Two Faces | `two-faces.png` | круг | Portraits |
 | The Profile | `the-profile.png` | овал | Portraits |
 | The Walk | `the-walk.png` | круг | Scenes |
+| Gold Wings | `gold-wings.jpg` | квадрат | Horses |
+| Bernando | `blue-eye.jpg` | вертикальный холст | Portraits |
+| The Solar Bull | `solar-bull.jpg` | вертикальный холст | Scenes |
+| The Crane | `the-crane.jpg` | горизонтальный холст | Horses |
 
 На первом экране портрет основателя и автора, Victoria Boiker. Надпись с фотографии снята. Golden Descent остаётся в коллекции. У Two Faces, The Profile и The Walk с фотографии снят белый фон: на сайте остаётся только холст. Размеры в сантиметрах и годы на карточках не указаны.
 

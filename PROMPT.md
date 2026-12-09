@@ -85,7 +85,7 @@ Done when `npm run build` succeeds and the page can be clicked through: filter c
 
 Галерея называется Victoria Boiker. Подзаголовок: unique art. private luxury. Надписи Maison Valmont, Genève и London убраны. Секция выставки удалена. Заголовок героя остаётся: Timeless Mastery, Curated for Generations.
 
-В каталоге семь работ Виктории Бойкер, файлы в `public/artworks`:
+В каталоге одиннадцать работ Виктории Бойкер, файлы в `public/artworks`:
 
 | Работа | Файл | Форма | Раздел |
 | --- | --- | --- | --- |
@@ -96,6 +96,10 @@ Done when `npm run build` succeeds and the page can be clicked through: filter c
 | Two Faces | two-faces.png | круг | Portraits |
 | The Profile | the-profile.png | овал | Portraits |
 | The Walk | the-walk.png | круг | Scenes |
+| Gold Wings | gold-wings.jpg | квадрат | Horses |
+| Bernando | blue-eye.jpg | вертикальный холст | Portraits |
+| The Solar Bull | solar-bull.jpg | вертикальный холст | Scenes |
+| The Crane | the-crane.jpg | горизонтальный холст | Horses |
 
 На первом экране портрет Victoria Boiker с подписью founder and author. Golden Descent остаётся в коллекции. У кругов и овала с фото снят белый фон, остаётся только холст. Годы и размеры в сантиметрах не выдуманы: на карточке указана форма холста. Фильтры: All Works, Horses, Portraits, Scenes. Старых фильтров Old Masters, 19th Century и Sculpture & Objects нет.
 
