@@ -37,6 +37,9 @@ export function Footer() {
           <p className="mt-3 font-sans text-[11px] uppercase tracking-[0.22em] text-brass">
             unique art. private luxury
           </p>
+          <p className="mt-5 max-w-md font-sans text-sm font-light leading-6 text-parchment">
+            The art realized in this gallery is unique in terms of its meanings and its view of the world.
+          </p>
           <p className="mt-6 max-w-xs font-sans text-sm font-light leading-6">Viewing by appointment.</p>
         </div>
         <address className="not-italic">
